@@ -6,7 +6,7 @@
   <title>Speakout B1 Irregular Verbs Quiz | Teacher Hassani-Nejad</title>
   <style>
     /* ==========================================================================
-       DESIGN TOKENS & DARK SLATE PALETTE
+       DESIGN TOKENS & DARK SLATE PALETTE (100% OFFLINE, ZERO EXTERNAL CDNs)
        ========================================================================== */
     :root {
       --bg: #0f172a;
@@ -16,6 +16,7 @@
       --muted: #94a3b8;
       --primary: #3b82f6;
       --primary-hover: #2563eb;
+      --primary-light: #60a5fa;
       --accent: #38bdf8;
       --success: #10b981;
       --success-bg: rgba(16, 185, 129, 0.14);
@@ -38,7 +39,7 @@
     }
 
     body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
       background: radial-gradient(circle at top, #1e293b 0%, #0f172a 72%);
       background-attachment: fixed;
       color: var(--text);
@@ -52,7 +53,7 @@
       overflow-x: hidden;
     }
 
-    /* Hide active quiz completely when attempting to print */
+    /* Block printing of active exam */
     @media print {
       #quizScreen, #startScreen {
         display: none !important;
@@ -68,7 +69,7 @@
     }
 
     .app-container {
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
       margin: auto 0;
       padding: 12px 14px 18px;
@@ -100,7 +101,7 @@
       border-radius: 9999px;
       background: rgba(59, 130, 246, 0.16);
       border: 1px solid rgba(59, 130, 246, 0.35);
-      color: #60a5fa;
+      color: var(--primary-light);
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.04em;
@@ -109,7 +110,7 @@
     }
 
     .brand-header h1 {
-      font-size: 1.5rem;
+      font-size: 1.52rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--text);
@@ -123,7 +124,7 @@
     }
 
     .signature span {
-      color: #60a5fa;
+      color: var(--primary-light);
       font-weight: 700;
     }
 
@@ -319,7 +320,7 @@
       position: absolute;
       inset: 0;
       z-index: 10;
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -338,7 +339,7 @@
     .shield-overlay p {
       color: var(--muted);
       font-size: 0.86rem;
-      max-width: 320px;
+      max-width: 340px;
     }
 
     .quiz-meta {
@@ -418,9 +419,9 @@
     }
 
     .verb-word {
-      font-size: 1.75rem;
+      font-size: 1.78rem;
       font-weight: 800;
-      color: #38bdf8;
+      color: var(--accent);
       letter-spacing: -0.01em;
       line-height: 1.2;
     }
@@ -472,7 +473,7 @@
     }
 
     .custom-input-box.locked {
-      opacity: 0.8;
+      opacity: 0.85;
       cursor: default;
     }
 
@@ -503,6 +504,12 @@
       font-weight: 700;
       margin-bottom: 10px;
       text-align: center;
+    }
+
+    .feedback-banner.neutral {
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #93c5fd;
     }
 
     .feedback-banner.correct {
@@ -541,7 +548,7 @@
       border-radius: 8px;
       background: #334155;
       color: #f8fafc;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -558,33 +565,34 @@
       transform: scale(0.95);
     }
 
-    .osk-key.osk-wide {
-      flex: 1.5;
-      background: #1e3a5f;
-      color: #93c5fd;
-      font-size: 0.88rem;
-    }
-
     .osk-key.osk-del {
       flex: 1.5;
       background: #475569;
       font-size: 1rem;
     }
 
+    .osk-key.osk-nextfield {
+      flex: 1.8;
+      background: #1e3a5f;
+      color: #93c5fd;
+      font-size: 0.74rem;
+      letter-spacing: 0.03em;
+    }
+
     .osk-key.osk-space {
-      flex: 1.3;
+      flex: 1.2;
       background: #1e293b;
       border: 1px solid #475569;
-      font-size: 0.8rem;
-      letter-spacing: 0.05em;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
       color: var(--muted);
     }
 
     .osk-key.osk-submit {
-      flex: 2.7;
+      flex: 2.2;
       background: var(--primary);
       color: #ffffff;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       letter-spacing: 0.02em;
     }
 
@@ -597,7 +605,7 @@
        ========================================================================== */
     .score-card-capture {
       background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
-      border: 1.5px solid #3b82f6;
+      border: 1.5px solid var(--primary);
       border-radius: 16px;
       padding: 16px;
       margin-bottom: 14px;
@@ -637,7 +645,7 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 700;
-      color: #38bdf8;
+      color: var(--accent);
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.35);
       padding: 3px 8px;
@@ -674,7 +682,7 @@
     .score-big {
       font-size: 2.3rem;
       font-weight: 900;
-      color: #38bdf8;
+      color: var(--accent);
       line-height: 1.1;
     }
 
@@ -729,8 +737,18 @@
       margin-bottom: 10px;
     }
 
+    .strict-note {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
     /* ==========================================================================
-       ANSWER REVIEW LIST (STRICT EXAM MODE — NO ANSWER KEY LEAK)
+       ANSWER REVIEW LIST (VISIBLE ONLY WHEN strictExamMode = false)
        ========================================================================== */
     .review-heading {
       font-size: 0.8rem;
@@ -808,7 +826,7 @@
   <div class="app-container">
     <!-- Brand Header -->
     <header class="brand-header">
-      <div class="brand-badge">Speakout B1 • Anti-Cheat Exam</div>
+      <div class="brand-badge">Speakout B1 • Irregular Verbs</div>
       <h1>Irregular Verbs Quiz</h1>
       <p class="signature">By <span>Teacher Hassani-Nejad</span></p>
     </header>
@@ -832,16 +850,16 @@
         <div id="nameError" class="inline-error hidden">Please enter your full name to start.</div>
       </div>
 
-      <div class="form-group">
-        <label class="form-label" for="classPin">Class Code / PIN (Optional)</label>
+      <div class="form-group hidden" id="pinGroup">
+        <label class="form-label" for="classPin">Class Access PIN</label>
         <input
           type="text"
           id="classPin"
           class="form-input"
-          placeholder="Enter class PIN if provided by teacher"
+          placeholder="Enter the class PIN from your teacher"
           autocomplete="off"
         />
-        <div id="pinError" class="inline-error hidden">Incorrect Class PIN. Please check with your teacher.</div>
+        <div id="pinError" class="inline-error hidden">Incorrect Class Access PIN. Please check with your teacher.</div>
       </div>
 
       <div class="form-group">
@@ -850,22 +868,23 @@
           <option value="15">15 Verbs (Quick Quiz)</option>
           <option value="25" selected>25 Verbs (Standard Quiz)</option>
           <option value="40">40 Verbs (Extended Quiz)</option>
-          <option value="100">All 100 Verbs (Full Table)</option>
+          <option value="77">All 77 Verbs (Full Table)</option>
         </select>
       </div>
 
       <div class="rules-box">
-        <div class="rules-title">Anti-Cheat Exam Rules</div>
+        <div class="rules-title">Exam Rules &amp; Anti-Cheat Protection</div>
         <ul>
-          <li>Uses a built-in zero-suggestion keyboard (OS predictive text is bypassed).</li>
-          <li>20 seconds per verb — auto-submits when time expires.</li>
-          <li>Fullscreen, split-screen, and tab/app switches are actively monitored.</li>
-          <li>2 security strikes will immediately terminate the exam.</li>
-          <li>Strict Exam Mode: answer keys are hidden &amp; attempts are permanently counted.</li>
+          <li>Type both <strong>Past Simple</strong> and <strong>Past Participle</strong> for each verb.</li>
+          <li>Slash variants (<em>burnt/burned, earned/earnt, learned/learnt, spilled/spilt</em>) accept either form.</li>
+          <li><strong>20 seconds</strong> per verb — automatically submits when time expires.</li>
+          <li>Built-in zero-suggestion QWERTY keyboard blocks mobile predictive text.</li>
+          <li>Fullscreen lock, split-screen detection, away-time tracking &amp; persistent attempt counter are active.</li>
+          <li><strong>2 security strikes</strong> will immediately terminate the exam.</li>
         </ul>
       </div>
 
-      <button type="button" id="startQuizBtn" class="btn btn-primary">Start Anti-Cheat Exam</button>
+      <button type="button" id="startQuizBtn" class="btn btn-primary">Start Exam</button>
     </section>
 
     <!-- ======================================================================
@@ -879,13 +898,13 @@
       <div id="shieldOverlay" class="shield-overlay hidden">
         <h3 id="shieldTitle">⚠️ Security Violation Detected</h3>
         <p id="shieldMsg">Screen blurred to protect exam integrity.</p>
-        <button type="button" id="resumeShieldBtn" class="btn btn-primary" style="max-width:220px;">Return to Exam</button>
+        <button type="button" id="resumeShieldBtn" class="btn btn-primary" style="max-width:230px;">Return to Exam</button>
       </div>
 
       <div id="quizInner" class="quiz-inner">
         <div class="quiz-meta">
           <div class="meta-pill">Verb <span id="qIndex">1</span>/<span id="qTotal">25</span></div>
-          <div class="meta-pill">Score: <span id="liveScore">0</span></div>
+          <div class="meta-pill" id="scorePill">Score: <span id="liveScore">0</span></div>
           <div class="meta-pill" id="timerPill">⏱ <span id="timeLeft">20</span>s</div>
         </div>
 
@@ -900,7 +919,7 @@
           <div class="verb-word" id="baseVerbDisplay">be</div>
         </div>
 
-        <!-- Custom Zero-Suggestion Answer Boxes -->
+        <!-- Custom Zero-Suggestion Answer Display Fields -->
         <div class="answer-fields-grid">
           <div class="custom-field-wrap">
             <div class="custom-field-label">Past Simple</div>
@@ -940,7 +959,6 @@
             <button type="button" class="osk-key" data-key="l">L</button>
           </div>
           <div class="osk-row">
-            <button type="button" class="osk-key osk-wide" data-action="switch" title="Switch Field">⇄</button>
             <button type="button" class="osk-key" data-key="z">Z</button>
             <button type="button" class="osk-key" data-key="x">X</button>
             <button type="button" class="osk-key" data-key="c">C</button>
@@ -951,8 +969,9 @@
             <button type="button" class="osk-key osk-del" data-action="backspace" title="Backspace">⌫</button>
           </div>
           <div class="osk-row">
+            <button type="button" class="osk-key osk-nextfield" data-action="switch">NEXT FIELD</button>
             <button type="button" class="osk-key osk-space" data-key=" ">SPACE</button>
-            <button type="button" class="osk-key osk-submit" id="oskSubmitBtn" data-action="submit">SUBMIT ANSWER</button>
+            <button type="button" class="osk-key osk-submit" id="oskSubmitBtn" data-action="submit">SUBMIT</button>
           </div>
         </div>
       </div>
@@ -998,11 +1017,11 @@
           </div>
           <div class="meta-cell">
             <div class="meta-cell-label">Warnings &amp; Away</div>
-            <div class="meta-cell-val" id="resWarningsAway">0 | Away: 0s</div>
+            <div class="meta-cell-val" id="resWarningsAway">0 | 0s</div>
           </div>
           <div class="meta-cell">
             <div class="meta-cell-label">Avg Speed</div>
-            <div class="meta-cell-val" id="resAvgSpeed">0.0s/verb</div>
+            <div class="meta-cell-val" id="resAvgSpeed">0.0s / verb</div>
           </div>
         </div>
       </div>
@@ -1018,8 +1037,16 @@
 
       <div id="shareStatus" class="share-status"></div>
 
-      <div class="review-heading">Answer Review (Strict Exam Mode)</div>
-      <div id="reviewList" class="review-list"></div>
+      <!-- Strict Exam Mode Notice -->
+      <div id="strictExamNote" class="strict-note hidden">
+        🔒 Strict Exam Mode is enabled — answer keys are hidden to prevent sharing.
+      </div>
+
+      <!-- Practice Mode Answer Review (Shown only when strictExamMode is false) -->
+      <div id="reviewSection" class="hidden">
+        <div class="review-heading">Answer Review</div>
+        <div id="reviewList" class="review-list"></div>
+      </div>
     </section>
 
     <!-- Footer -->
@@ -1029,147 +1056,114 @@
   </div>
 
   <script>
+    /* ==========================================================================
+       TEACHER CONFIGURATION (EDIT FREELY — WORKS 100% OFFLINE BY DEFAULT)
+       ========================================================================== */
+    const TEACHER_CONFIG = {
+      levelLabel: "Speakout B1",
+      storageKey: "hn_irreg_speakout_b1_pdf77_v1",
+      classPin: "",                // Set a PIN (e.g. "B12026") to require a Class Access PIN on Start Screen
+      strictExamMode: true,        // true = hide answers during & after quiz; false = show immediate feedback & review
+      secondsPerVerb: 20,          // Timer per verb in seconds
+      maxWarnings: 2,              // Number of proctoring strikes before immediate termination
+      googleSheetsWebhookUrl: "",  // Optional Google Apps Script Web App URL for silent auto-logging
+      telegramBotToken: "",        // Optional Telegram Bot Token for silent auto-logging
+      telegramChatId: ""           // Optional Teacher Telegram Chat ID
+    };
+
     (function () {
       "use strict";
 
       /* ========================================================================
-         1. TEACHER CONFIGURATION (OPTIONAL — LEAVE BLANK FOR 100% OFFLINE MODE)
+         1. EXACT 77-VERB DATASET (SPEAKOUT 3RD EDITION B1 STUDENT'S BOOK, P. 174)
+            Private inside IIFE closure — never exposed on window.
          ======================================================================== */
-      const TEACHER_CONFIG = {
-        REQUIRED_PIN: "",               // e.g. "B12026" — leave empty to allow any/no PIN
-        GOOGLE_SHEETS_WEBHOOK_URL: "",  // Optional Google Apps Script Web App URL
-        TELEGRAM_BOT_TOKEN: "",         // Optional Telegram Bot Token for silent logging
-        TELEGRAM_CHAT_ID: "",           // Optional Teacher Telegram Chat ID
-        SECRET_SALT: "HN_SPEAKOUT_B1_PROCTOR_V2"
-      };
-
-      /* ========================================================================
-         2. SPEAKOUT B1 IRREGULAR VERBS DATASET (100 VERBS, LIGHTLY OBFUSCATED)
-         Format per entry: reversed "base|past1,past2|part1,part2"
-         ======================================================================== */
-      const ENCODED_VERBS = [
-        "neeb|erew/saw,erew,saw|eb",
-        "netaeb|taeb|taeb",
-        "emoceb|emaceb|emoceb",
-        "nugeb|nageb|nigeb",
-        "tneb|tneb|dneb",
-        "detteb,teb|detteb,teb|teb",
-        "nettib|tib|etib",
-        "nwolb|welb|wolb",
-        "nekorb|ekorb|kaerb",
-        "thguorb|thguorb|gnirb",
-        "tliub|tliub|dliub",
-        "denrub,tnrub|denrub,tnrub|nrub",
-        "tsrub|tsrub|tsrub",
-        "thguob|thguob|yub",
-        "thguac|thguac|hctac",
-        "nesohc|esohc|esoohc",
-        "emoc|emac|emoc",
-        "tsoc|tsoc|tsoc",
-        "tuc|tuc|tuc",
-        "tlaed|tlaed|laed",
-        "gud|gud|gid",
-        "enod|did|od",
-        "nward|werd|ward",
-        "demaerd,tmaerd|demaerd,tmaerd|maerd",
-        "knurd|knard|knird",
-        "nevird|evord|evird",
-        "netae|eta|tae",
-        "nellaf|llef|llaf",
-        "def|def|deef",
-        "tlef|tlef|leef",
-        "thguof|thguof|thgif",
-        "dnuof|dnuof|dnif",
-        "nwolf|welf|ylf",
-        "nettogrof|togrof|tegrof",
-        "nevigrof|evagrof|evigrof",
-        "nezorf|ezorf|ezeerf",
-        "nettog,tog|tog|teg",
-        "nevig|evag|evig",
-        "neeb,enog|tnew|og",
-        "nworg|werg|worg",
-        "gnuh|gnuh|gnah",
-        "dah|dah|evah",
-        "draeh|draeh|raeh",
-        "neddih|dih|edih",
-        "tih|tih|tih",
-        "dleh|dleh|dloh",
-        "truh|truh|truh",
-        "tpek|tpek|peek",
-        "nwonk|wenk|wonk",
-        "del|del|dael",
-        "denrael,tnrael|denrael,tnrael|nrael",
-        "tfel|tfel|evael",
-        "tnel|tnel|dnel",
-        "tel|tel|tel",
-        "nial|yal|eil",
-        "dethgil,til|dethgil,til|thgil",
-        "tsol|tsol|esol",
-        "edam|edam|ekam",
-        "tnaem|tnaem|naem",
-        "tem|tem|teem",
-        "diap|diap|yap",
-        "tup|tup|tup",
-        "daer|daer|daer",
-        "neddir|edor|edir",
-        "gnur|gnar|gnir",
-        "nesir|esor|esir",
-        "nur|nar|nur",
-        "dias|dias|yas",
-        "nees|was|ees",
-        "dlos|dlos|lles",
-        "tnes|tnes|dnes",
-        "tes|tes|tes",
-        "nekahs|koohs|ekahs",
-        "enohs|enohs|enihs",
-        "tohs|tohs|toohs",
-        "nwohs|dewohs|wohs",
-        "tuhs|tuhs|tuhs",
-        "gnus|gnas|gnis",
-        "knus|knas|knis",
-        "tas|tas|tis",
-        "tpels|tpels|peels",
-        "dellems,tlems|dellems,tlems|llems",
-        "nekops|ekops|kaeps",
-        "delleps,tleps|delleps,tleps|lleps",
-        "tneps|tneps|dneps",
-        "doots|doots|dnats",
-        "nelots|elots|laets",
-        "kcuts|kcuts|kcits",
-        "muws|maws|miws",
-        "nekat|koot|ekat",
-        "thguat|thguat|hcaet",
-        "nrot|erot|raet",
-        "dlot|dlot|llet",
-        "thguoht|thguoht|kniht",
-        "nworht|werht|worht",
-        "dootsrednu|dootsrednu|dnatsrednu",
-        "nekow|ekow|ekaw",
-        "nrow|erow|raew",
-        "now|now|niw",
-        "nettirw|etorw|etirw"
+      const VERBS = [
+        { base: "be", past: ["was", "were"], displayPast: "was", part: ["been"] },
+        { base: "become", past: ["became"], part: ["become"] },
+        { base: "begin", past: ["began"], part: ["begun"] },
+        { base: "bite", past: ["bit"], part: ["bitten"] },
+        { base: "blow", past: ["blew"], part: ["blown"] },
+        { base: "break", past: ["broke"], part: ["broken"] },
+        { base: "bring", past: ["brought"], part: ["brought"] },
+        { base: "build", past: ["built"], part: ["built"] },
+        { base: "burn", past: ["burnt", "burned"], part: ["burnt", "burned"] },
+        { base: "buy", past: ["bought"], part: ["bought"] },
+        { base: "catch", past: ["caught"], part: ["caught"] },
+        { base: "choose", past: ["chose"], part: ["chosen"] },
+        { base: "come", past: ["came"], part: ["come"] },
+        { base: "cost", past: ["cost"], part: ["cost"] },
+        { base: "cut", past: ["cut"], part: ["cut"] },
+        { base: "do", past: ["did"], part: ["done"] },
+        { base: "draw", past: ["drew"], part: ["drawn"] },
+        { base: "drink", past: ["drank"], part: ["drunk"] },
+        { base: "drive", past: ["drove"], part: ["driven"] },
+        { base: "earn", past: ["earned", "earnt"], part: ["earned", "earnt"] },
+        { base: "eat", past: ["ate"], part: ["eaten"] },
+        { base: "fall", past: ["fell"], part: ["fallen"] },
+        { base: "feed", past: ["fed"], part: ["fed"] },
+        { base: "feel", past: ["felt"], part: ["felt"] },
+        { base: "find", past: ["found"], part: ["found"] },
+        { base: "forget", past: ["forgot"], part: ["forgotten"] },
+        { base: "freeze", past: ["froze"], part: ["frozen"] },
+        { base: "get", past: ["got"], part: ["got"] },
+        { base: "give", past: ["gave"], part: ["given"] },
+        { base: "go", past: ["went"], part: ["gone"] },
+        { base: "grow", past: ["grew"], part: ["grown"] },
+        { base: "have", past: ["had"], part: ["had"] },
+        { base: "hear", past: ["heard"], part: ["heard"] },
+        { base: "hit", past: ["hit"], part: ["hit"] },
+        { base: "hold", past: ["held"], part: ["held"] },
+        { base: "hurt", past: ["hurt"], part: ["hurt"] },
+        { base: "keep", past: ["kept"], part: ["kept"] },
+        { base: "know", past: ["knew"], part: ["known"] },
+        { base: "learn", past: ["learned", "learnt"], part: ["learned", "learnt"] },
+        { base: "leave", past: ["left"], part: ["left"] },
+        { base: "let", past: ["let"], part: ["let"] },
+        { base: "lie", past: ["lay"], part: ["lain"] },
+        { base: "lose", past: ["lost"], part: ["lost"] },
+        { base: "make", past: ["made"], part: ["made"] },
+        { base: "mean", past: ["meant"], part: ["meant"] },
+        { base: "meet", past: ["met"], part: ["met"] },
+        { base: "pay", past: ["paid"], part: ["paid"] },
+        { base: "put", past: ["put"], part: ["put"] },
+        { base: "read", past: ["read"], part: ["read"] },
+        { base: "ride", past: ["rode"], part: ["ridden"] },
+        { base: "run", past: ["ran"], part: ["run"] },
+        { base: "say", past: ["said"], part: ["said"] },
+        { base: "see", past: ["saw"], part: ["seen"] },
+        { base: "sell", past: ["sold"], part: ["sold"] },
+        { base: "send", past: ["sent"], part: ["sent"] },
+        { base: "shine", past: ["shone"], part: ["shone"] },
+        { base: "show", past: ["showed"], part: ["shown"] },
+        { base: "shut", past: ["shut"], part: ["shut"] },
+        { base: "sing", past: ["sang"], part: ["sung"] },
+        { base: "sit", past: ["sat"], part: ["sat"] },
+        { base: "sleep", past: ["slept"], part: ["slept"] },
+        { base: "speak", past: ["spoke"], part: ["spoken"] },
+        { base: "spend", past: ["spent"], part: ["spent"] },
+        { base: "spill", past: ["spilled", "spilt"], part: ["spilled", "spilt"] },
+        { base: "stand", past: ["stood"], part: ["stood"] },
+        { base: "stick", past: ["stuck"], part: ["stuck"] },
+        { base: "swim", past: ["swam"], part: ["swum"] },
+        { base: "take", past: ["took"], part: ["taken"] },
+        { base: "teach", past: ["taught"], part: ["taught"] },
+        { base: "tell", past: ["told"], part: ["told"] },
+        { base: "think", past: ["thought"], part: ["thought"] },
+        { base: "throw", past: ["threw"], part: ["thrown"] },
+        { base: "understand", past: ["understood"], part: ["understood"] },
+        { base: "wake", past: ["woke"], part: ["woken"] },
+        { base: "wear", past: ["wore"], part: ["worn"] },
+        { base: "win", past: ["won"], part: ["won"] },
+        { base: "write", past: ["wrote"], part: ["written"] }
       ];
 
-      function decodeVerbs() {
-        return ENCODED_VERBS.map((encoded) => {
-          const plain = encoded.split("").reverse().join("");
-          const parts = plain.split("|");
-          return {
-            base: parts[0],
-            past: parts[1].split(","),
-            participle: parts[2].split(",")
-          };
-        });
-      }
-
-      const VERBS = decodeVerbs();
-      const STORAGE_KEY = "hn_speakout_b1_attempts_v2";
-      const IDB_NAME = "hn_speakout_b1_db_v2";
+      const STORAGE_KEY = TEACHER_CONFIG.storageKey;
+      const IDB_NAME = STORAGE_KEY + "_idb";
       const IDB_STORE = "attempts";
-      const TIME_PER_VERB = 20;
 
       /* ========================================================================
-         3. PERSISTENT ATTEMPT COUNTER (localStorage + IndexedDB)
+         2. PERSISTENT DUAL-STORAGE ATTEMPT COUNTER (localStorage + IndexedDB)
          ======================================================================== */
       function openAttemptDB() {
         return new Promise((resolve) => {
@@ -1213,7 +1207,9 @@
         }
 
         const count = Math.max(Number(lsData.count) || 0, Number(idbData.count) || 0);
-        const last = (Number(idbData.count) || 0) >= (Number(lsData.count) || 0) ? (idbData.last || lsData.last) : lsData.last;
+        const last = (Number(idbData.count) || 0) >= (Number(lsData.count) || 0)
+          ? (idbData.last || lsData.last)
+          : lsData.last;
         return { count, last };
       }
 
@@ -1239,7 +1235,7 @@
       }
 
       /* ========================================================================
-         4. APPLICATION STATE
+         3. APPLICATION STATE
          ======================================================================== */
       const state = {
         active: false,
@@ -1251,13 +1247,14 @@
         questions: [],
         index: 0,
         score: 0,
-        timeLeft: TIME_PER_VERB,
+        timeLeft: TEACHER_CONFIG.secondsPerVerb,
         verbStartTs: 0,
         timerId: null,
         monitorId: null,
+        autoAdvanceId: null,
 
         // Custom zero-suggestion fields
-        activeField: "past", // 'past' | 'participle'
+        activeField: "past",
         pastVal: "",
         partVal: "",
 
@@ -1276,7 +1273,7 @@
       };
 
       /* ========================================================================
-         5. DOM REFERENCES
+         4. DOM REFERENCES
          ======================================================================== */
       const els = {
         startScreen: document.getElementById("startScreen"),
@@ -1286,6 +1283,7 @@
         lockNotice: document.getElementById("lockNotice"),
         studentName: document.getElementById("studentName"),
         nameError: document.getElementById("nameError"),
+        pinGroup: document.getElementById("pinGroup"),
         classPin: document.getElementById("classPin"),
         pinError: document.getElementById("pinError"),
         questionCount: document.getElementById("questionCount"),
@@ -1300,6 +1298,7 @@
 
         qIndex: document.getElementById("qIndex"),
         qTotal: document.getElementById("qTotal"),
+        scorePill: document.getElementById("scorePill"),
         liveScore: document.getElementById("liveScore"),
         timerPill: document.getElementById("timerPill"),
         timeLeft: document.getElementById("timeLeft"),
@@ -1325,11 +1324,18 @@
         shareScreenshotBtn: document.getElementById("shareScreenshotBtn"),
         shareTextBtn: document.getElementById("shareTextBtn"),
         shareStatus: document.getElementById("shareStatus"),
+        strictExamNote: document.getElementById("strictExamNote"),
+        reviewSection: document.getElementById("reviewSection"),
         reviewList: document.getElementById("reviewList")
       };
 
+      // Show PIN input only if TEACHER_CONFIG.classPin is configured
+      if (TEACHER_CONFIG.classPin) {
+        els.pinGroup.classList.remove("hidden");
+      }
+
       /* ========================================================================
-         6. UTILITIES & CRYPTOGRAPHIC VERIFICATION CODE
+         5. UTILITIES & SHA-256 VERIFICATION CODE
          ======================================================================== */
       function normalize(str) {
         return (str || "").trim().toLowerCase().replace(/\s+/g, " ");
@@ -1391,7 +1397,7 @@
       }
 
       /* ========================================================================
-         7. CUSTOM ZERO-SUGGESTION FIELD RENDERING
+         6. CUSTOM ZERO-SUGGESTION FIELD RENDERING
          ======================================================================== */
       function renderFields() {
         renderSingleField(els.pastBox, state.pastVal, state.activeField === "past", "Tap & type...");
@@ -1450,7 +1456,7 @@
       }
 
       /* ========================================================================
-         8. ANTI-CHEAT PROCTORING ENGINE
+         7. ANTI-CHEAT PROCTORING ENGINE
          ======================================================================== */
       function triggerTemporaryBlur(title, msg, durationMs) {
         els.shieldTitle.textContent = title;
@@ -1482,10 +1488,10 @@
         state.lastViolationTs = now;
 
         state.warnings += 1;
-        if (state.warnings === 1) {
-          els.cheatBanner.textContent = `⚠️ Strike 1/2: ${reason}. One more violation will terminate your exam!`;
+        if (state.warnings < TEACHER_CONFIG.maxWarnings) {
+          els.cheatBanner.textContent = `⚠️ Strike ${state.warnings}/${TEACHER_CONFIG.maxWarnings}: ${reason}. One more violation will terminate your exam!`;
           els.cheatBanner.classList.remove("hidden");
-          showPersistentShield("⚠️ Security Warning (1/2)", `${reason}. Return immediately to continue.`);
+          showPersistentShield(`⚠️ Security Warning (${state.warnings}/${TEACHER_CONFIG.maxWarnings})`, `${reason}. Return immediately to continue.`);
         } else {
           finishQuiz(terminateReason || `Terminated: ${reason}`);
         }
@@ -1510,13 +1516,11 @@
         const wDrop = (state.initW - window.innerWidth) / state.initW;
         const hDrop = (state.initH - window.innerHeight) / state.initH;
 
-        // Detect split-screen / floating window shrinkage (>25%)
         if (wDrop > 0.25 || hDrop > 0.25) {
           recordViolation("Split-screen or window resize detected", "Terminated: Split-Screen");
           return;
         }
 
-        // Detect docked DevTools on desktop
         if (!state.isMobile) {
           const devW = window.outerWidth - window.innerWidth > 160;
           const devH = window.outerHeight - window.innerHeight > 180;
@@ -1538,7 +1542,6 @@
             state.fullscreenEntered = true;
           }
         } catch (err) {
-          // Graceful fallback (e.g. iOS Safari)
           state.fullscreenEntered = false;
         }
       }
@@ -1552,7 +1555,7 @@
       }
 
       /* ========================================================================
-         9. QUIZ FLOW
+         8. QUIZ FLOW
          ======================================================================== */
       async function startQuiz() {
         const name = els.studentName.value.trim();
@@ -1563,15 +1566,14 @@
         }
         els.nameError.classList.add("hidden");
 
-        const enteredPin = els.classPin.value.trim();
-        if (TEACHER_CONFIG.REQUIRED_PIN && enteredPin.toLowerCase() !== TEACHER_CONFIG.REQUIRED_PIN.toLowerCase()) {
+        const enteredPin = TEACHER_CONFIG.classPin ? els.classPin.value.trim() : "";
+        if (TEACHER_CONFIG.classPin && enteredPin.toLowerCase() !== TEACHER_CONFIG.classPin.toLowerCase()) {
           els.pinError.classList.remove("hidden");
           els.classPin.focus();
           return;
         }
         els.pinError.classList.add("hidden");
 
-        // Increment persistent attempt counter immediately on start
         const prev = await getAttemptRecord();
         state.attemptNumber = prev.count + 1;
         await saveAttemptRecord(state.attemptNumber, {
@@ -1597,7 +1599,6 @@
         state.active = true;
         state.evaluated = false;
 
-        // Capture baseline viewport after fullscreen settles
         setTimeout(() => {
           state.initW = window.innerWidth;
           state.initH = window.innerHeight;
@@ -1605,6 +1606,7 @@
 
         els.qTotal.textContent = String(state.questions.length);
         els.liveScore.textContent = "0";
+        els.scorePill.classList.toggle("hidden", TEACHER_CONFIG.strictExamMode);
         els.cheatBanner.classList.add("hidden");
         els.shieldOverlay.classList.add("hidden");
         els.quizInner.classList.remove("blurred");
@@ -1622,6 +1624,11 @@
       }
 
       function loadQuestion() {
+        if (state.autoAdvanceId) {
+          clearTimeout(state.autoAdvanceId);
+          state.autoAdvanceId = null;
+        }
+
         const current = state.questions[state.index];
         state.evaluated = false;
         state.activeField = "past";
@@ -1635,7 +1642,7 @@
 
         els.feedbackBanner.className = "feedback-banner hidden";
         els.feedbackBanner.textContent = "";
-        els.oskSubmitBtn.textContent = "SUBMIT ANSWER";
+        els.oskSubmitBtn.textContent = "SUBMIT";
 
         renderFields();
         startTimer();
@@ -1643,7 +1650,7 @@
 
       function startTimer() {
         stopTimer();
-        state.timeLeft = TIME_PER_VERB;
+        state.timeLeft = TEACHER_CONFIG.secondsPerVerb;
         updateTimerUI();
 
         state.timerId = setInterval(() => {
@@ -1676,37 +1683,58 @@
         state.evaluated = true;
 
         const current = state.questions[state.index];
-        const elapsedSec = Math.min(TIME_PER_VERB, Math.max(0.5, (Date.now() - state.verbStartTs) / 1000));
+        const elapsedMs = Math.max(200, Date.now() - state.verbStartTs);
+        const elapsedSec = Math.min(TEACHER_CONFIG.secondsPerVerb, elapsedMs / 1000);
         const userPast = normalize(state.pastVal);
         const userPart = normalize(state.partVal);
 
-        const isCorrect = !timedOut && current.past.includes(userPast) && current.participle.includes(userPart);
-
+        const isCorrect = !timedOut && current.past.includes(userPast) && current.part.includes(userPart);
         if (isCorrect) {
           state.score += 1;
           els.liveScore.textContent = String(state.score);
-          els.feedbackBanner.className = "feedback-banner correct";
-          els.feedbackBanner.textContent = "✅ Correct!";
-        } else {
-          els.feedbackBanner.className = "feedback-banner wrong";
-          els.feedbackBanner.textContent = timedOut ? "⏰ Time's up! (Answer key hidden)" : "❌ Incorrect (Answer key hidden)";
         }
+
+        const expectedPastStr = current.displayPast || current.past.join(" / ");
+        const expectedPartStr = current.part.join(" / ");
 
         state.review.push({
           base: current.base,
           userPast: state.pastVal.trim() || "(blank)",
           userPart: state.partVal.trim() || "(blank)",
+          expectedPast: expectedPastStr,
+          expectedPart: expectedPartStr,
           seconds: Number(elapsedSec.toFixed(1)),
           correct: isCorrect
         });
 
         renderFields();
         const isLast = state.index === state.questions.length - 1;
-        els.oskSubmitBtn.textContent = isLast ? "SEE FINAL RESULT" : "NEXT VERB →";
+
+        if (TEACHER_CONFIG.strictExamMode) {
+          els.feedbackBanner.className = "feedback-banner neutral";
+          els.feedbackBanner.textContent = timedOut ? "⏰ Time Expired — Recorded" : "✓ Answer Recorded";
+          els.oskSubmitBtn.textContent = isLast ? "FINISH" : "NEXT VERB →";
+          state.autoAdvanceId = setTimeout(() => {
+            if (state.active && state.evaluated) advanceQuiz();
+          }, 550);
+        } else {
+          if (isCorrect) {
+            els.feedbackBanner.className = "feedback-banner correct";
+            els.feedbackBanner.textContent = `✅ Correct! (${expectedPastStr} — ${expectedPartStr})`;
+          } else {
+            els.feedbackBanner.className = "feedback-banner wrong";
+            els.feedbackBanner.textContent = `${timedOut ? "⏰ Time's up!" : "❌ Incorrect."} Expected: ${expectedPastStr} — ${expectedPartStr}`;
+          }
+          els.oskSubmitBtn.textContent = isLast ? "SEE RESULT" : "NEXT VERB →";
+        }
       }
 
       function advanceQuiz() {
         if (!state.active) return;
+        if (state.autoAdvanceId) {
+          clearTimeout(state.autoAdvanceId);
+          state.autoAdvanceId = null;
+        }
         if (state.index < state.questions.length - 1) {
           state.index += 1;
           loadQuestion();
@@ -1722,13 +1750,17 @@
           clearInterval(state.monitorId);
           state.monitorId = null;
         }
+        if (state.autoAdvanceId) {
+          clearTimeout(state.autoAdvanceId);
+          state.autoAdvanceId = null;
+        }
         state.active = false;
         state.evaluated = true;
         exitExamFullscreen();
 
         const total = state.questions.length;
         const accuracy = total > 0 ? Math.round((state.score / total) * 100) : 0;
-        const avgSec = state.review.length > 0
+        const avgSeconds = state.review.length > 0
           ? (state.review.reduce((s, r) => s + r.seconds, 0) / state.review.length).toFixed(1)
           : "0.0";
 
@@ -1739,18 +1771,20 @@
 
         const hashPayload = [
           state.studentName,
+          TEACHER_CONFIG.levelLabel,
           `${state.score}/${total}`,
-          `A${state.attemptNumber}`,
-          `W${state.warnings}`,
-          `AW${state.awaySeconds}`,
+          state.attemptNumber,
+          state.warnings,
+          state.awaySeconds,
           now.getTime(),
           state.pinUsed,
-          TEACHER_CONFIG.SECRET_SALT
+          "HN"
         ].join("|");
 
         const verifyCode = await computeVerificationCode(hashPayload);
 
         state.resultMeta = {
+          level: TEACHER_CONFIG.levelLabel,
           studentName: state.studentName,
           attemptNumber: state.attemptNumber,
           score: state.score,
@@ -1759,7 +1793,7 @@
           status: statusText,
           warnings: state.warnings,
           awaySeconds: state.awaySeconds,
-          avgSpeed: `${avgSec}s/verb`,
+          avgSpeed: `${avgSeconds}s / verb`,
           integrity,
           dateTime: dateTimeStr,
           verifyCode
@@ -1773,7 +1807,7 @@
           dateTime: dateTimeStr
         });
 
-        // Update Result Screen UI
+        // Populate Result Screen
         els.resVerifyCode.textContent = verifyCode;
         els.resIntegrityPill.textContent = integrity;
         els.resIntegrityPill.className = "integrity-pill " + (isClean ? "clean" : "flagged");
@@ -1783,16 +1817,22 @@
         els.resAttempt.textContent = `Attempt #${state.attemptNumber}`;
         els.resDateTime.textContent = dateTimeStr;
         els.resStatus.textContent = statusText;
-        els.resWarningsAway.textContent = `${state.warnings} | Away: ${state.awaySeconds}s`;
-        els.resAvgSpeed.textContent = `${avgSec}s/verb`;
+        els.resWarningsAway.textContent = `${state.warnings} | ${state.awaySeconds}s`;
+        els.resAvgSpeed.textContent = `${avgSeconds}s / verb`;
         els.shareStatus.textContent = "";
 
-        renderReviewList();
+        if (TEACHER_CONFIG.strictExamMode) {
+          els.strictExamNote.classList.remove("hidden");
+          els.reviewSection.classList.add("hidden");
+        } else {
+          els.strictExamNote.classList.add("hidden");
+          els.reviewSection.classList.remove("hidden");
+          renderReviewList();
+        }
 
         els.quizScreen.classList.add("hidden");
         els.resultScreen.classList.remove("hidden");
 
-        // Optional silent teacher auto-log
         silentTeacherLog(state.resultMeta);
       }
 
@@ -1819,7 +1859,9 @@
 
           const detail = document.createElement("div");
           detail.className = "review-detail";
-          detail.textContent = `Typed: ${item.userPast} / ${item.userPart}`;
+          detail.textContent = item.correct
+            ? `Your answer: ${item.userPast} / ${item.userPart}`
+            : `Your answer: ${item.userPast} / ${item.userPart} • Correct: ${item.expectedPast} / ${item.expectedPart}`;
           row.appendChild(detail);
 
           els.reviewList.appendChild(row);
@@ -1827,11 +1869,11 @@
       }
 
       /* ========================================================================
-         10. OPTIONAL SILENT TEACHER AUTO-LOG (GOOGLE SHEETS / TELEGRAM BOT)
+         9. OPTIONAL SILENT TEACHER LOGGING (GOOGLE SHEETS / TELEGRAM BOT)
          ======================================================================== */
       function silentTeacherLog(meta) {
-        if (TEACHER_CONFIG.GOOGLE_SHEETS_WEBHOOK_URL) {
-          fetch(TEACHER_CONFIG.GOOGLE_SHEETS_WEBHOOK_URL, {
+        if (TEACHER_CONFIG.googleSheetsWebhookUrl) {
+          fetch(TEACHER_CONFIG.googleSheetsWebhookUrl, {
             method: "POST",
             mode: "no-cors",
             headers: { "Content-Type": "application/json" },
@@ -1839,13 +1881,13 @@
           }).catch(() => {});
         }
 
-        if (TEACHER_CONFIG.TELEGRAM_BOT_TOKEN && TEACHER_CONFIG.TELEGRAM_CHAT_ID) {
-          const url = `https://api.telegram.org/bot${TEACHER_CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage`;
+        if (TEACHER_CONFIG.telegramBotToken && TEACHER_CONFIG.telegramChatId) {
+          const url = `https://api.telegram.org/bot${TEACHER_CONFIG.telegramBotToken}/sendMessage`;
           fetch(url, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              chat_id: TEACHER_CONFIG.TELEGRAM_CHAT_ID,
+              chat_id: TEACHER_CONFIG.telegramChatId,
               text: buildTelegramSummaryText()
             })
           }).catch(() => {});
@@ -1853,7 +1895,7 @@
       }
 
       /* ========================================================================
-         11. CANVAS RECEIPT GENERATOR & TELEGRAM-ONLY SHARING
+         10. HIGH-DPI CANVAS PNG RECEIPT & TELEGRAM-ONLY SHARING
          ======================================================================== */
       function drawRoundedRect(ctx, x, y, w, h, r) {
         ctx.beginPath();
@@ -1876,7 +1918,7 @@
 
           const canvas = document.createElement("canvas");
           const W = 540;
-          const H = 410;
+          const H = 415;
           const scale = 2;
           canvas.width = W * scale;
           canvas.height = H * scale;
@@ -1898,11 +1940,11 @@
 
           // Header
           ctx.fillStyle = "#f8fafc";
-          ctx.font = "bold 18px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          ctx.font = "bold 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
           ctx.fillText("Official Speakout B1 Quiz Result", 24, 38);
 
           ctx.fillStyle = "#94a3b8";
-          ctx.font = "600 12px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          ctx.font = "600 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
           ctx.fillText("By Teacher Hassani-Nejad", 24, 58);
 
           // Verification Code
@@ -1917,9 +1959,9 @@
           ctx.fillStyle = "#38bdf8";
           ctx.fillText(m.verifyCode, W - 24 - codeW + 9, 34);
 
-          // Integrity Pill
+          // Integrity Badge
           const isClean = m.integrity === "VERIFIED CLEAN";
-          ctx.font = "bold 10px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          ctx.font = "bold 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
           const pillW = ctx.measureText(m.integrity).width + 16;
           drawRoundedRect(ctx, W - 24 - pillW, 47, pillW, 20, 10);
           ctx.fillStyle = isClean ? "rgba(16, 185, 129, 0.16)" : "rgba(239, 68, 68, 0.16)";
@@ -1939,19 +1981,19 @@
           // Big Score
           ctx.textAlign = "center";
           ctx.fillStyle = "#38bdf8";
-          ctx.font = "900 46px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          ctx.font = "900 46px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
           ctx.fillText(`${m.score} / ${m.total}`, W / 2, 136);
 
           ctx.fillStyle = "#cbd5e1";
-          ctx.font = "700 15px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          ctx.font = "700 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
           ctx.fillText(`${m.accuracy}% Accuracy`, W / 2, 162);
 
-          // 6-cell Metadata Grid
+          // Metadata Grid
           ctx.textAlign = "left";
           const boxX = 24;
           const boxY = 182;
           const boxW = W - 48;
-          const boxH = 198;
+          const boxH = 204;
           drawRoundedRect(ctx, boxX, boxY, boxW, boxH, 12);
           ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
           ctx.fill();
@@ -1961,21 +2003,21 @@
           const col1 = boxX + 16;
           const col2 = boxX + boxW / 2 + 10;
           const items = [
-            { label: "STUDENT NAME", val: m.studentName, x: col1, y: boxY + 26 },
-            { label: "ATTEMPT", val: `Attempt #${m.attemptNumber}`, x: col2, y: boxY + 26 },
-            { label: "DATE & TIME", val: m.dateTime, x: col1, y: boxY + 88 },
-            { label: "STATUS", val: m.status, x: col2, y: boxY + 88 },
-            { label: "WARNINGS & AWAY", val: `${m.warnings} | Away: ${m.awaySeconds}s`, x: col1, y: boxY + 150 },
-            { label: "AVG SPEED", val: m.avgSpeed, x: col2, y: boxY + 150 }
+            { label: "STUDENT NAME", val: m.studentName, x: col1, y: boxY + 28 },
+            { label: "ATTEMPT", val: `Attempt #${m.attemptNumber}`, x: col2, y: boxY + 28 },
+            { label: "DATE & TIME", val: m.dateTime, x: col1, y: boxY + 90 },
+            { label: "STATUS", val: m.status, x: col2, y: boxY + 90 },
+            { label: "WARNINGS & AWAY", val: `${m.warnings} | ${m.awaySeconds}s`, x: col1, y: boxY + 152 },
+            { label: "AVG SPEED", val: m.avgSpeed, x: col2, y: boxY + 152 }
           ];
 
           items.forEach((it) => {
             ctx.fillStyle = "#94a3b8";
-            ctx.font = "700 10px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+            ctx.font = "700 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
             ctx.fillText(it.label, it.x, it.y);
 
             ctx.fillStyle = "#f8fafc";
-            ctx.font = "700 14px Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+            ctx.font = "700 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
             const maxChars = 24;
             const valStr = it.val.length > maxChars ? it.val.slice(0, maxChars - 1) + "…" : it.val;
             ctx.fillText(valStr, it.x, it.y + 20);
@@ -1998,7 +2040,7 @@
           `🏆 Score: ${m.score}/${m.total} (${m.accuracy}%)`,
           `⚡ Avg Speed: ${m.avgSpeed}`,
           `📌 Status: ${m.status}`,
-          `⚠️ Warnings: ${m.warnings} | Away: ${m.awaySeconds}s`,
+          `⚠️ Warnings & Away: ${m.warnings} | ${m.awaySeconds}s`,
           `🛡️ Integrity: ${m.integrity}`,
           `🕒 Time: ${m.dateTime}`,
           `🔐 Verification Code: ${m.verifyCode}`
@@ -2048,7 +2090,7 @@
       }
 
       /* ========================================================================
-         12. EVENT LISTENERS
+         11. EVENT LISTENERS
          ======================================================================== */
       els.startQuizBtn.addEventListener("click", startQuiz);
 
@@ -2059,24 +2101,29 @@
         }
       });
 
-      els.pastBox.addEventListener("click", () => {
+      // Instant pointerdown field selection (prevents blur false positives)
+      els.pastBox.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
         if (state.active && !state.evaluated) {
           state.activeField = "past";
           renderFields();
         }
       });
 
-      els.participleBox.addEventListener("click", () => {
+      els.participleBox.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
         if (state.active && !state.evaluated) {
           state.activeField = "participle";
           renderFields();
         }
       });
 
-      // On-Screen QWERTY Keyboard Clicks
-      els.oskKeyboard.addEventListener("click", (e) => {
+      // On-Screen QWERTY Keyboard (pointerdown for zero-latency mobile taps + no blur)
+      els.oskKeyboard.addEventListener("pointerdown", (e) => {
         const btn = e.target.closest("button");
-        if (!btn || !state.active) return;
+        if (!btn) return;
+        e.preventDefault();
+        if (!state.active) return;
 
         const key = btn.getAttribute("data-key");
         const action = btn.getAttribute("data-action");
@@ -2108,15 +2155,14 @@
         const k = e.key;
         const lower = k.toLowerCase();
 
-        // Block screenshot, print, DevTools, view-source, copy/paste
-        const isDevShortcut =
+        const isBlockedShortcut =
           k === "F12" ||
           ((e.ctrlKey || e.metaKey) && e.shiftKey && ["i", "j", "c", "3", "4"].includes(lower)) ||
           ((e.ctrlKey || e.metaKey) && ["u", "p", "c", "v", "x", "a", "s"].includes(lower)) ||
           k === "PrintScreen" ||
           e.code === "PrintScreen";
 
-        if (isDevShortcut) {
+        if (isBlockedShortcut) {
           e.preventDefault();
           triggerTemporaryBlur("⚠️ Prohibited Shortcut", "Screenshots, printing, and developer shortcuts are blocked.", 2000);
           recordViolation("Prohibited keyboard shortcut", "Terminated: Shortcut Violation");
@@ -2150,7 +2196,7 @@
         }
       });
 
-      // Anti-Cheat Visibility, Focus, Fullscreen, ContextMenu, Drag/Drop
+      // Anti-Cheat Visibility, Focus, Fullscreen, Resize, ContextMenu, Copy/Paste/Drop
       document.addEventListener("visibilitychange", () => {
         if (!state.active) return;
         if (document.hidden) {
@@ -2202,7 +2248,7 @@
         els.shareStatus.textContent = "💬 Opening Telegram...";
       });
 
-      // Show previous attempt notice on load
+      // Display previous attempt notice on load
       getAttemptRecord().then((rec) => {
         if (rec.count > 0) {
           const lastInfo = rec.last && rec.last.studentName
